@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Especial invitation: Valentines version</title>
+
+<style>
+body{
+  font-family:'Comic Sans MS', cursive;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  background:linear-gradient(135deg,#ff4d8d,#ffb3c6);
+  text-align:center;
+  color:#fff;
+  overflow:hidden;
+  transition: background 1s ease;
+}
+
+button{
+  font-size:18px;
+  padding:14px 24px;
+  margin:12px;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  transition:0.2s;
+  position:relative;
+}
+
+#yes{
+  background:#ff1744;
+  color:white;
+  box-shadow:0 6px 15px rgba(0,0,0,0.3);
+}
+
+#no{
+  background:#ffffffcc;
+  color:#333;
+}
+
+.confetti{
+  position:fixed;
+  width:10px;
+  height:10px;
+  top:-10px;
+  animation: fall linear forwards;
+}
+
+@keyframes fall{
+  to{
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+</style>
+</head>
+
+<body>
+<div id="content">
+  <h2>Hey Rubén 😘<br>(aka papi 😈)</h2>
+  <h3>Will you be my Valentine? 💋</h3>
+  <p>Say no… if you dare 😌 y mira lo que pasa 💀</p>
+
+  <button id="yes" onclick="yesClick()">Yes ❤️</button>
+  <button id="no" onclick="noClick()">No 🙄</button>
+</div>
+
+<script>
+let size = 18;
+let noClicks = 0;
+let speed = 1;
+
+function noClick(){
+  noClicks++;
+
+  if(noClicks <= 3){
+    size += 14;
+    document.getElementById("yes").style.fontSize = size + "px";
+  } else {
+    speed += 0.8;
+    runAway();
+  }
+}
+
+function runAway(){
+  let noBtn = document.getElementById("no");
+  let x = Math.random() * (window.innerWidth - 120);
+  let y = Math.random() * (window.innerHeight - 60);
+  noBtn.style.position = "absolute";
+  noBtn.style.left = (x * speed) % window.innerWidth + "px";
+  noBtn.style.top = (y * speed) % window.innerHeight + "px";
+}
+
+function yesClick(){
+  document.body.style.background = "#c8a2c8"; // lilac
+  document.getElementById("content").innerHTML = `
+    <h1 style="font-size:48px;">
+      THANK YOU BEBÉ 💜<br>
+      GOOD BOY PAPI 😏
+    </h1>
+
+    <p>Your Valentine gift 🎁:</p>
+
+    <h2>
+      💋 Unlimited kisses<br>
+      😈 Exclusive access to ME<br>
+      🪑 y tu mesa nuevaaa
+    </h2>
+
+    <p>
+      Redeem anytime… no expiration 😉<br>
+      (menos la mesa eso es un 1 time gift 😌)
+    </p>
+
+    <p>
+      👉 <a href="https://www.youtube.com/watch?v=7lecxsZC5KU" target="_blank" style="color:white;font-weight:bold;">
+      click here for surprise!
+      </a>
+    </p>
+  `;
+  launchConfetti();
+}
+
+function launchConfetti(){
+  for(let i=0;i<120;i++){
+    let confetti = document.createElement("div");
+    confetti.className = "confetti";
+    confetti.style.left = Math.random()*100 + "vw";
+    confetti.style.backgroundColor = ["#fff","#ff69b4","#ff1744","#ffd1dc","#ffffff"][Math.floor(Math.random()*5)];
+    confetti.style.animationDuration = (Math.random()*3 + 2) + "s";
+    confetti.style.opacity = Math.random();
+    document.body.appendChild(confetti);
+
+    setTimeout(()=>confetti.remove(),5000);
+  }
+}
+</script>
+
+</body>
+</html>
